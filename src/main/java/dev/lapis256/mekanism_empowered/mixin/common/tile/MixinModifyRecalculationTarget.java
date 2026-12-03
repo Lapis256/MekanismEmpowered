@@ -51,11 +51,14 @@ class MixinModifyRecalculationTarget {
             "com.jerry.mekextras.common.tile.factory.TileEntityExtraItemStackChemicalToItemStackFactory",
             "com.jerry.mekextras.common.tile.machine.TileEntityAdvancedElectricPump",
             "com.jerry.mekextras.common.integration.mekaf.tile.factory.base.TileEntityExtraAdvancedFactoryBase",
+            "com.jerry.mekextras.common.integration.mekaf.tile.factory.TileEntityExtraCentrifugingFactory",
+            "com.jerry.mekextras.common.integration.mekaf.tile.factory.TileEntityExtraWashingFactory",
             "com.jerry.mekextras.common.integration.mekmm.tile.factory.TileEntityExtraMoreMachineFactory",
 
             "com.jerry.mekaf.common.tile.factory.base.TileEntityAdvancedFactoryBase",
             "com.jerry.mekaf.common.tile.factory.base.TileEntityChemicalToChemicalFactory",
             "com.jerry.mekmm.common.tile.factory.TileEntityMoreMachineFactory",
+            "com.jerry.mekmm.common.tile.machine.TileEntityAmbientGasCollector",
             "com.jerry.meklm.common.tile.machine.TileEntityLargeChemicalInfuser",
             "com.jerry.meklm.common.tile.machine.TileEntityLargeElectrolyticSeparator",
             "com.jerry.meklm.common.tile.machine.TileEntityLargePigmentMixer",
@@ -65,9 +68,13 @@ class MixinModifyRecalculationTarget {
             "io.github.masyumero.emextras.common.tile.factory.TileEntityEMExtraFactory",
             "io.github.masyumero.emextras.common.tile.factory.TileEntityEMExtraItemStackChemicalToItemStackFactory",
             "io.github.masyumero.emextras.common.integration.mekaf.tile.factory.base.TileEntityEMExtraAdvancedFactoryBase",
+            "io.github.masyumero.emextras.common.integration.mekaf.tile.factory.TileEntityEMExtraCentrifugingFactory",
+            "io.github.masyumero.emextras.common.integration.mekaf.tile.factory.TileEntityEMExtraWashingFactory",
             "io.github.masyumero.emextras.common.integration.mekmm.tile.factory.TileEntityEMExtraMoreMachineFactory",
 
-            "fixdol.mekanismelements.common.tile.prefab.MSTileEntityProgressMachine"
+            "fixdol.mekanismelements.common.tile.prefab.MSTileEntityProgressMachine",
+            "fixdol.mekanismelements.common.tile.machine.TileEntityAirCompressor",
+            "fixdol.mekanismelements.common.tile.machine.TileEntitySeawaterPump"
         },
         remap = false
     )
