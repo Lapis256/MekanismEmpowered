@@ -12,6 +12,7 @@ import mekanism.common.tile.machine.TileEntityChemicalInfuser;
 import mekanism.common.tile.machine.TileEntityChemicalWasher;
 import mekanism.common.tile.machine.TileEntityDigitalMiner;
 import mekanism.common.tile.machine.TileEntityElectrolyticSeparator;
+import mekanism.common.tile.machine.TileEntityElectricPump;
 import mekanism.common.tile.machine.TileEntityFormulaicAssemblicator;
 import mekanism.common.tile.machine.TileEntityIsotopicCentrifuge;
 import mekanism.common.tile.machine.TileEntityPigmentMixer;
@@ -38,7 +39,8 @@ class MixinModifyRecalculationTarget {
             TileEntityFormulaicAssemblicator.class,
             TileEntityQIOFilterHandler.class,
             TileEntityProgressMachine.class,
-            TileEntityDigitalMiner.class
+            TileEntityDigitalMiner.class,
+            TileEntityElectricPump.class
 
             // No current plans to increase Chemical usage.
 //            TileEntityItemStackChemicalToItemStackFactory.class,

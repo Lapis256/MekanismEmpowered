@@ -1,5 +1,8 @@
 package dev.lapis256.mekanism_empowered.mixin.common.tile.machine;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.lapis256.mekanism_empowered.mixin_impl.MixinImplTileEntityElectricPump;
 import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.common.tile.machine.TileEntityElectricPump;
@@ -16,6 +19,15 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public class MixinTileEntityElectricPump extends TileEntityMekanism {
     public MixinTileEntityElectricPump(Holder<Block> blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state);
+    }
+
+    @Definition(id = "upgradeComponent", field = "Lmekanism/common/tile/machine/TileEntityElectricPump;upgradeComponent:Lmekanism/common/tile/component/TileComponentUpgrade;")
+    @Definition(id = "getUpgrades", method = "Lmekanism/common/tile/component/TileComponentUpgrade;getUpgrades(Lmekanism/api/Upgrade;)I")
+    @Definition(id = "SPEED", field = "Lmekanism/api/Upgrade;SPEED:Lmekanism/api/Upgrade;")
+    @Expression("? * (1 + this.upgradeComponent.getUpgrades(SPEED))")
+    @ModifyExpressionValue(method = "recalculateUpgrades", at = @At("MIXINEXTRAS:EXPRESSION"))
+    private int mekanismEmpowered$modifyOutputRate(int original) {
+        return MixinImplTileEntityElectricPump.modifyOutputRate(this, original);
     }
 
     @ModifyArg(method = "getOutput", at = @At(value = "INVOKE", target = "Lmekanism/common/registration/impl/FluidRegistryObject;asStack(I)Lnet/neoforged/neoforge/fluids/FluidStack;"), index = 0)
