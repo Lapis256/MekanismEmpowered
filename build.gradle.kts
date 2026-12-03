@@ -149,6 +149,7 @@ dependencies {
     localRuntime(libs.jei)
 
     if (loadAddons) {
+        localRuntime(libs.patchouli) // required by Mekanism Elements >= 3.0.17
         localRuntime(libs.mekanismElements)
         localRuntime(libs.mekanismExtras)
         localRuntime(libs.igleelib)

@@ -17,6 +17,7 @@ mekanismExtras = "9476799" # 1.4.2
 igleelib = "7000755" # 1.2.7
 evolvedMekanism = "9685802" # 1.3.0-fix3
 mekanismElements = "9246836" # 3.0.19
+patchouli = "7730942" # 1.21.1-93-NEOFORGE
 mekasnismMoreMachine = "9393169" # 1.4.2
 evolvedMekanismExtras = "8678947" # 1.2.2
 chemlibMekanized = "7710816" # 2.2.0
@@ -32,6 +33,7 @@ mekanismExtras = { module = "curse.maven:mekanism-extras-1026040", version.ref =
 igleelib = { module = "curse.maven:iglee-library-541199", version.ref = "igleelib" }
 evolvedMekanism = { module = "curse.maven:evolved-mekanism-1230085", version.ref = "evolvedMekanism" }
 mekanismElements = { module = "curse.maven:mekanism-elements-1103224", version.ref = "mekanismElements" }
+patchouli = { module = "curse.maven:patchouli-306770", version.ref = "patchouli" }
 mekanismMoreMachine = { module = "curse.maven:mekanism-more-machine-1275257", version.ref = "mekasnismMoreMachine" }
 evolvedMekanismExtras = { module = "curse.maven:evolved-mekanism-extras-1268159", version.ref = "evolvedMekanismExtras"}
 chemlibMekanized = { module = "curse.maven:chemlib-mekanized-1463366", version.ref = "chemlibMekanized" }
