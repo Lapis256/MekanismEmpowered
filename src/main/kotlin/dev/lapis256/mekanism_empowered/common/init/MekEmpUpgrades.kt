@@ -1,6 +1,7 @@
 package dev.lapis256.mekanism_empowered.common.init
 
 import com.jerry.mekextras.common.tile.machine.TileEntityAdvancedElectricPump
+import com.jerry.mekmm.common.tile.machine.TileEntityAmbientGasCollector
 import dev.lapis256.mekanism_empowered.api.MekEmpUpgrade
 import dev.lapis256.mekanism_empowered.common.factory.MekanismFactoryTypeKeys
 import dev.lapis256.mekanism_empowered.common.factory.addDeferredSupportedForFactory
@@ -12,6 +13,7 @@ import dev.lapis256.mekanism_empowered.extension.chemicalHandlerManager
 import dev.lapis256.mekanism_empowered.extension.fluidHandlerManager
 import dev.lapis256.mekanism_empowered.extension.itemHandlerManager
 import dev.lapis256.mekanism_empowered.integration.mods.MekExt
+import dev.lapis256.mekanism_empowered.integration.mods.MekMM
 import dev.lapis256.mekanism_empowered.mixin.common.AccessorBasicInventorySlot
 import mekanism.api.Upgrade
 import mekanism.common.block.attribute.Attribute
@@ -41,6 +43,9 @@ object MekEmpUpgrades {
             .conditionallyRegisterOverride(MekExt.isLoaded) {
                 registerOverrideForTiles(TileEntityAdvancedElectricPump::class) { it, _ -> empoweredSpeedUpgradePumpInfo.invoke(it) }
             } // TODO: Move to MekExt integration
+            .conditionallyRegisterOverride(MekMM.isLoaded) {
+                registerOverrideForTiles(TileEntityAmbientGasCollector::class) { it, _ -> empoweredSpeedUpgradePumpInfo.invoke(it) }
+            }
 
         UpgradeInfoHandler.register(MekEmpUpgrade.EMPOWERED_ENERGY, UpgradeUtils::getMultScaledInfo)
 

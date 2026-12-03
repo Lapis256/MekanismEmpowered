@@ -22,6 +22,7 @@
     "common.tile.component.MixinTileComponentUpgrade",
     "common.tile.machine.MixinModifyRecalculationBaselineMaxOperations",
     "common.tile.machine.MixinTileEntityAdvanceElectricPump",
+    "common.tile.machine.MixinTileEntityAmbientGasCollector",
     "common.tile.machine.MixinTileEntityElectricPump",
     "common.tile.machine.MixinTileEntityPressurizedReactionChamber",
     "common.tile.qio.MixinTileEntityQIOExporter",
