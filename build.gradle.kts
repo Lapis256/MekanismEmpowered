@@ -306,10 +306,11 @@ val baseDependencies = listOf(
 )
 val mainModDependencies = baseDependencies.toMutableList().apply {
     add(ModDep("mekanism_empowered_core", Constants.Mod.VERSION.eq(), ordering = Order.AFTER))
-    add(ModDep.optional("mekanism_extras", "1.4.0".gte()))
+    add(ModDep.optional("mekanism_extras", "1.4.2".gte()))
     add(ModDep.optional("evolvedmekanism", "1.2.1-fix2".gte()))
     add(ModDep.optional("mekmm", "1.3.3".gte()))
-    add(ModDep.optional("emextras", "1.1.1".gte()))
+    add(ModDep.optional("emextras", "1.2.2".gte()))
+    add(ModDep.optional("mekanismelements", "3.0.19".gte()))
     add(ModDep.incompatible("mekanism_unleashed", "0.0.0".gte(), "Incompatible Mixins"))
 }
 

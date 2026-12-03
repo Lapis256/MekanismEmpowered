@@ -13,12 +13,12 @@ parchmentmc = "2024.11.17"
 easyNestConfig = "4.0.0"
 jei = "19.21.0.247"
 mekanism = "1.21.1-10.7.19.85"
-mekanismExtras = "7921191" # 1.4.0
+mekanismExtras = "9476799" # 1.4.2
 igleelib = "7000755" # 1.2.7
-evolvedMekanism = "7321395" # 1.2.1-fix2
-mekanismElements = "7696139" # 2.3
-mekasnismMoreMachine = "7919872" # 1.3.3
-evolvedMekanismExtras = "7673420" # 1.1.1
+evolvedMekanism = "9685802" # 1.3.0-fix3
+mekanismElements = "9246836" # 3.0.19
+mekasnismMoreMachine = "9393169" # 1.4.2
+evolvedMekanismExtras = "8678947" # 1.2.2
 chemlibMekanized = "7710816" # 2.2.0
 
 
