@@ -34,4 +34,9 @@ public class MixinTileEntityElectricPump extends TileEntityMekanism {
     private int mekanismEmpowered$modifyHeavyWaterOutputAmount(int original) {
         return MixinImplTileEntityElectricPump.modifyWaterOutputAmount(this, original);
     }
+
+    @ModifyArg(method = "getOutput", at = @At(value = "INVOKE", target = "Lnet/neoforged/neoforge/fluids/FluidStack;<init>(Lnet/minecraft/world/level/material/Fluid;I)V"), index = 1)
+    private int mekanismEmpowered$modifyOutputAmount(int original) {
+        return MixinImplTileEntityElectricPump.modifyWaterOutputAmount(this, original);
+    }
 }
