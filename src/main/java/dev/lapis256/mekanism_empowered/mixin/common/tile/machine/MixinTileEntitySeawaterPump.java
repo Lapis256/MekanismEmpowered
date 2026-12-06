@@ -1,15 +1,14 @@
 package dev.lapis256.mekanism_empowered.mixin.common.tile.machine;
 
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.lapis256.mekanism_empowered.mixin_impl.MixinImplTileEntityElectricPump;
 import mekanism.api.Action;
 import mekanism.api.AutomationType;
+import mekanism.api.Upgrade;
 import mekanism.common.capabilities.fluid.BasicFluidTank;
 import mekanism.common.tile.base.TileEntityMekanism;
+import mekanism.common.tile.component.TileComponentUpgrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
@@ -38,12 +37,8 @@ public class MixinTileEntitySeawaterPump extends TileEntityMekanism {
         return original.call(tank, stack.copyWithAmount(amount), action, automationType);
     }
 
-    @Definition(id = "upgradeComponent", field = "Lfixdol/mekanismelements/common/tile/machine/TileEntitySeawaterPump;upgradeComponent:Lmekanism/common/tile/component/TileComponentUpgrade;")
-    @Definition(id = "getUpgrades", method = "Lmekanism/common/tile/component/TileComponentUpgrade;getUpgrades(Lmekanism/api/Upgrade;)I")
-    @Definition(id = "SPEED", field = "Lmekanism/api/Upgrade;SPEED:Lmekanism/api/Upgrade;")
-    @Expression("? * (1 + this.upgradeComponent.getUpgrades(SPEED))")
-    @ModifyExpressionValue(method = "onUpdateServer", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private long mekanismEmpowered$modifyOutputRate(long original) {
-        return MixinImplTileEntityElectricPump.modifyOutputRate(this, Math.toIntExact(original));
+    @WrapOperation(method = "onUpdateServer", at = @At(value = "INVOKE", target = "Lmekanism/common/tile/component/TileComponentUpgrade;getUpgrades(Lmekanism/api/Upgrade;)I"))
+    private int mekanismEmpowered$modifyOutputRate(TileComponentUpgrade component, Upgrade upgrade, Operation<Integer> original) {
+        return MixinImplTileEntityElectricPump.modifyOutputRate(this, 256 * (1 + original.call(component, upgrade)));
     }
 }
